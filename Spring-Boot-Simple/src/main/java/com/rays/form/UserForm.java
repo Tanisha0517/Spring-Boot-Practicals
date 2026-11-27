@@ -9,28 +9,27 @@ import com.rays.dto.UserDTO;
 
 public class UserForm extends BaseForm {
 
-	@NotEmpty(message = "First name is required")
+	@NotEmpty(message = "first name is required")
 	private String firstName;
 
-	@NotEmpty(message = "Last name is required")
+	@NotEmpty(message = "last name is required")
 	private String lastName;
 
-	@NotEmpty(message = "Login is required")
+	@NotEmpty(message = "login is required")
 	private String login;
 
-	@NotEmpty(message = "Password is required")
+	@NotEmpty(message = "password is required")
 	private String password;
 
-	@NotNull(message = "RoleId is required")
+	@NotNull(message = "role is required")
 	private Long roleId;
 
+	private Long imageId;
 
 	public String getFirstName() {
 		return firstName;
 	}
 
-	
-	
 	public void setFirstName(String firstName) {
 		this.firstName = firstName;
 	}
@@ -67,6 +66,14 @@ public class UserForm extends BaseForm {
 		this.roleId = roleId;
 	}
 
+	public Long getImageId() {
+		return imageId;
+	}
+
+	public void setImageId(Long imageId) {
+		this.imageId = imageId;
+	}
+
 	@Override
 	public BaseDTO getDto() {
 
@@ -77,6 +84,7 @@ public class UserForm extends BaseForm {
 		dto.setLogin(login);
 		dto.setPassword(password);
 		dto.setRoleId(roleId);
+		dto.setImageId(imageId);
 
 		return dto;
 

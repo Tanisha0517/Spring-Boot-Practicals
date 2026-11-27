@@ -1,5 +1,6 @@
 package com.rays.ctl;
 
+import java.io.IOException;
 import java.io.OutputStream;
 import java.util.List;
 
@@ -68,7 +69,7 @@ public class UserCtl extends BaseCtl {
 	}
 
 	@GetMapping("delete/{ids}")
-	public Response save(@PathVariable long[] ids) {
+	public Response delete(@PathVariable long[] ids) {
 
 		Response res = new Response();
 
@@ -83,7 +84,7 @@ public class UserCtl extends BaseCtl {
 	}
 
 	@GetMapping("get/{id}")
-	public Response save(@PathVariable long id) {
+	public Response get(@PathVariable long id) {
 
 		Response res = new Response();
 
@@ -122,48 +123,6 @@ public class UserCtl extends BaseCtl {
 
 	}
 
-	// y bhi kr skte h
-
-//	@GetMapping("findByUniqueKey/{login}")
-//	public Response findByUniqueKey(@PathVariable String login) {
-//
-//		Response res = new Response();
-//
-//		UserDTO dto = userService.findByUniqueKey("login", login);
-//
-//		if (dto != null) {
-//			res.setSuccess(true);
-//			res.addData(dto);
-//			res.addMessage("User found successfully");
-//		} else {
-//			res.setSuccess(false);
-//			res.addMessage("User not found");
-//		}
-//
-//		return res;
-//	}
-
-	@PostMapping("findByLogin")
-	public Response findByLogin(@RequestBody UserForm form) {
-
-		Response res = new Response();
-
-		UserDTO dto = (UserDTO) form.getDto();
-
-		UserDTO user = userService.findByLogin(dto.getLogin());
-
-		if (user != null) {
-			res.setSuccess(true);
-			res.addData(user);
-			res.addMessage("User found successfully");
-		} else {
-			res.setSuccess(false);
-			res.addMessage("User not found");
-		}
-
-		return res;
-	}
-
 	@PostMapping("/profilePic/{userId}")
 	public Response uploadPic(@PathVariable Long userId, @RequestParam("file") MultipartFile file) {
 
@@ -195,25 +154,41 @@ public class UserCtl extends BaseCtl {
 		return res;
 	}
 
+	
 	@GetMapping("/profilePic/{userId}")
 	public void downloadPic(@PathVariable Long userId, HttpServletResponse response) {
+
+		OutputStream out = null;
+
 		try {
+
 			UserDTO userDto = userService.findByPk(userId);
+
 			AttachmentDTO attachmentDTO = null;
+
 			if (userDto != null) {
 				attachmentDTO = attachmentService.findById(userDto.getImageId());
 			}
+
 			if (attachmentDTO != null) {
+
 				response.setContentType(attachmentDTO.getType());
-				OutputStream out = response.getOutputStream();
+
+				out = response.getOutputStream();
 				out.write(attachmentDTO.getDoc());
-				out.close();
 			} else {
 				response.setContentType("application/json");
 				response.getWriter().write("ERROR: File not found");
 			}
+
 		} catch (Exception e) {
 			e.printStackTrace();
+		} finally {
+			try {
+				out.close();
+			} catch (IOException e) {
+				e.printStackTrace();
+			}
 		}
 
 	}

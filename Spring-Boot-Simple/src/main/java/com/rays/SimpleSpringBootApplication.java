@@ -13,8 +13,8 @@ import com.rays.common.FrontCtl;
 @SpringBootApplication
 public class SimpleSpringBootApplication {
 
-//	@Autowired
-//	private FrontCtl frontCtl;
+	@Autowired
+	private FrontCtl frontCtl;
 
 	public static void main(String[] args) {
 
@@ -28,15 +28,20 @@ public class SimpleSpringBootApplication {
 	public WebMvcConfigurer webConfig() {
 
 		return new WebMvcConfigurer() {
-//			@Override
-//			public void addInterceptors(InterceptorRegistry registry) {
-//				registry.addInterceptor(frontCtl).addPathPatterns("/**").excludePathPatterns("/Auth/*");
-//			}
-
 			@Override
 			public void addCorsMappings(CorsRegistry registry) {
-				registry.addMapping("/**").allowedOrigins("http://localhost:4200");
+				registry.addMapping("/**")
+				        .allowedOrigins("http://localhost:4200")
+						.allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
+						.allowedHeaders("*")
+						.allowCredentials(true);
 			}
+
+			@Override
+			public void addInterceptors(InterceptorRegistry registry) {
+				registry.addInterceptor(frontCtl).addPathPatterns("/**").excludePathPatterns("/Auth/**");
+			}
+
 		};
 
 	}
