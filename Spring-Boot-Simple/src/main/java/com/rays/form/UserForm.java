@@ -1,5 +1,7 @@
 package com.rays.form;
 
+import java.util.Date;
+
 import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
 
@@ -25,6 +27,9 @@ public class UserForm extends BaseForm {
 	private Long roleId;
 
 	private Long imageId;
+
+	@NotNull(message = "Date is required")
+	private Date dob;
 
 	public String getFirstName() {
 		return firstName;
@@ -74,6 +79,14 @@ public class UserForm extends BaseForm {
 		this.imageId = imageId;
 	}
 
+	public Date getDob() {
+		return dob;
+	}
+
+	public void setDob(Date dob) {
+		this.dob = dob;
+	}
+
 	@Override
 	public BaseDTO getDto() {
 
@@ -85,6 +98,7 @@ public class UserForm extends BaseForm {
 		dto.setPassword(password);
 		dto.setRoleId(roleId);
 		dto.setImageId(imageId);
+		dto.setDob(dob);
 
 		return dto;
 

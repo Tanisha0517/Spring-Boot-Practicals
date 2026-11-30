@@ -1,5 +1,7 @@
 package com.rays.dto;
 
+import java.util.Date;
+
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Table;
@@ -30,6 +32,9 @@ public class UserDTO extends BaseDTO {
 
 	@Column(name = "IMAGE_ID")
 	private Long imageId;
+
+	@Column(name = "DOB")
+	private Date dob;
 
 	public String getFirstName() {
 		return firstName;
@@ -85,6 +90,14 @@ public class UserDTO extends BaseDTO {
 
 	public void setImageId(Long imageId) {
 		this.imageId = imageId;
+	}
+
+	public Date getDob() {
+		return dob;
+	}
+
+	public void setDob(Date dob) {
+		this.dob = dob;
 	}
 
 	@Override

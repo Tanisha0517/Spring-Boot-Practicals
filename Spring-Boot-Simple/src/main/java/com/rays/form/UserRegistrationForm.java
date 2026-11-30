@@ -1,6 +1,9 @@
 package com.rays.form;
 
+import java.util.Date;
+
 import javax.validation.constraints.NotEmpty;
+import javax.validation.constraints.NotNull;
 
 import com.rays.common.BaseDTO;
 import com.rays.common.BaseForm;
@@ -21,6 +24,9 @@ public class UserRegistrationForm extends BaseForm {
 	private String password;
 
 	private Long roleId;
+
+	@NotNull(message = "Dob is required")
+	private Date dob;
 
 	public String getFirstName() {
 		return firstName;
@@ -62,6 +68,14 @@ public class UserRegistrationForm extends BaseForm {
 		this.roleId = roleId;
 	}
 
+	public Date getDob() {
+		return dob;
+	}
+
+	public void setDob(Date dob) {
+		this.dob = dob;
+	}
+
 	@Override
 	public BaseDTO getDto() {
 
@@ -72,6 +86,7 @@ public class UserRegistrationForm extends BaseForm {
 		dto.setLogin(login);
 		dto.setPassword(password);
 		dto.setRoleId(1L); // 2L // 3L kch bi le skte h role
+		dto.setDob(dob);
 
 		return dto;
 

@@ -22,14 +22,18 @@ import org.springframework.web.multipart.MultipartFile;
 import com.rays.common.BaseCtl;
 import com.rays.common.Response;
 import com.rays.dto.AttachmentDTO;
+import com.rays.dto.RoleDTO;
 import com.rays.dto.UserDTO;
 import com.rays.form.UserForm;
 import com.rays.service.AttachmentService;
+import com.rays.service.RoleService;
 import com.rays.service.UserService;
 
 @RestController
 @RequestMapping(value = "User")
 public class UserCtl extends BaseCtl {
+	@Autowired
+	private RoleService roleService;
 
 	@Autowired
 	private UserService userService;
@@ -154,7 +158,6 @@ public class UserCtl extends BaseCtl {
 		return res;
 	}
 
-	
 	@GetMapping("/profilePic/{userId}")
 	public void downloadPic(@PathVariable Long userId, HttpServletResponse response) {
 
@@ -193,4 +196,19 @@ public class UserCtl extends BaseCtl {
 
 	}
 
+	@GetMapping("/preload")
+
+	public Response preload() {
+		Response res = new Response();
+		List<RoleDTO> roleList = roleService.search(null, 0, 0);
+//		System.out.println("Role List Size: " + roleList.size());
+		if (roleList != null) {
+			res.addResult("roleList", roleList);
+			res.setSuccess(true);
+		} else {
+			res.addMessage("No roles found");
+		}
+		return res;
+
+	}
 }
